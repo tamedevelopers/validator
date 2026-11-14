@@ -1,7 +1,7 @@
 <?php
 
-use Tamedevelopers\File\File;
-use Tamedevelopers\Validator\Validator;
+    use Tamedevelopers\File\File;
+    use Tamedevelopers\Validator\Validator;
 
     include_once __DIR__ . "/../vendor/autoload.php";
 
@@ -13,7 +13,6 @@ use Tamedevelopers\Validator\Validator;
         ->label('Attachment')
         ->width('200px', false)
         ->mime('image');
-
 
     $form->token(true)->rules([
         "s:name"            => 'Please enter a name',

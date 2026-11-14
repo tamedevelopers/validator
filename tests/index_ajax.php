@@ -50,6 +50,19 @@ include_once __DIR__ . "/include/form.php";
                     cols="81"><?= old('message'); ?></textarea>
             </div>
 
+            <!--file attachment-->
+            <div class="col-sm-12 mt-3" style="margin: 10px 0 30px;">
+                <div class="form-group">
+                    <label for="upload" style="display: block; margin-bottom: 10px;">
+                        File Attachment
+                        <span style="font-size: 12px; display: block; margin-top: 5px;">
+                            <?= $attachment->getValidationMessage() ?>
+                        </span>
+                    </label>
+                    <input type="file" class="form-control-file" name="attachment[]" multiple>
+                </div>
+            </div>
+
             <div class="activities">
                 <p class="title">
                     Activities you're interested in:

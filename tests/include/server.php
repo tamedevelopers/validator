@@ -1,11 +1,9 @@
 <?php
 
 use Tamedevelopers\Validator\Validator;
-
 include_once __DIR__ . "/form.php";
 
-
-return $form->token(true)->error(true)->rules([
+return $form->token(true)->error(false)->rules([
     "string|name"       => 'Please enter a name',
     "str_len|name|<|5"  => 'Name should be more than five(5) characters',
     "email|email"       => 'Please enter a valid email address',
@@ -15,6 +13,7 @@ return $form->token(true)->error(true)->rules([
     "array:activities"  => 'Select one or more activities',
     "string:message"    => 'Message cannot be empty',
     "enum:terms"        => 'Accept terms and condition',
+    "file:attachment"   => $attachment->filter(401),
 ])->validate(function(Validator $response){
     return $response->json([
         'status'    => 'error',
