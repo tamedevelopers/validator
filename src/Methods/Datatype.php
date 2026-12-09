@@ -16,6 +16,7 @@ class Datatype {
     private const RULE_EMAIL   = ['email', 'e'];
     private const RULE_INT     = ['int', 'integer', 'i'];
     private const RULE_FLOAT   = ['float', 'f', 'fl'];
+    private const RULE_AMOUNT  = ['amount', 'amt', 'am'];
     private const RULE_URL     = ['url', 'link', 'u', 'anchor'];
     private const RULE_ARRAY   = ['array', 'a'];
     private const RULE_BOOL    = ['bool', 'boolean', 'b'];
@@ -202,11 +203,10 @@ class Datatype {
 
             // ---------------- INTEGER ----------------
             case in_array($flagType, self::RULE_INT, true):
-                // strip everything except digits (add \- if you want negatives)
-                $clean = preg_replace('/[^0-9]/', '', (string) $value);
+                $clean = self::validateFloatOrInt($value, 'int');
 
-                if ($clean === '') {
-                    return false;
+                if($clean === false){
+                    return $clean;
                 }
 
                 // FILTER_VALIDATE_INT still guards against overflow / huge strings
@@ -215,27 +215,25 @@ class Datatype {
 
             // ---------------- FLOAT ----------------
             case in_array($flagType, self::RULE_FLOAT, true):
-                // keep digits, dot, minus
-                $clean = preg_replace('/[^0-9.\-]/', '', (string) $value);
+                $clean = self::validateFloatOrInt($value, 'float');
 
-                // ensure only one leading minus
-                $negative = str_starts_with($clean, '-');
-                $clean    = str_replace('-', '', $clean);
-
-                // ensure only one dot
-                $parts = explode('.', $clean);
-                $clean = $parts[0] . (isset($parts[1]) ? '.' . $parts[1] : '');
-
-                if ($clean === '' || $clean === '.') {
-                    return false;
-                }
-
-                if ($negative) {
-                    $clean = '-' . $clean;
+                if($clean === false){
+                    return $clean;
                 }
 
                 $valid = filter_var($clean, FILTER_VALIDATE_FLOAT);
                 return $valid !== false ? (float) $valid : false;
+
+            // ---------------- AMOUNT ----------------
+            case in_array($flagType, self::RULE_AMOUNT, true):
+                $clean = self::validateFloatOrInt($value, 'amount');
+
+                if($clean === false){
+                    return $clean;
+                }
+
+                $valid = filter_var($clean, FILTER_VALIDATE_FLOAT);
+                return $valid !== false ? $valid : false;
 
             // ---------------- URL ----------------
             case in_array($flagType, self::RULE_URL, true):
@@ -292,6 +290,40 @@ class Datatype {
                 $sanitized = Purify::string((string) $value);
                 return (empty($sanitized) && $sanitized !== '0') ? false : $sanitized;
         }
+    }
+
+    /**
+     * Validate FloatOrInt
+     *
+     * @param mixed $value
+     * @param mixed $type
+     * @return mixed
+     */
+    protected static function validateFloatOrInt($value, $type = null)
+    {
+        $isInt      = $type === 'int';
+        $isFloat    = $type === 'float';
+        $isAmount   = $type === 'amount';
+
+        $cleanedValue = match ($type) {
+            'int'   => preg_replace('/[^0-9]/', '', (string) $value),
+            'float' => preg_replace('/[^0-9.\-]/', '', (string) $value),
+            default => Str::amount($value, ''),
+        };
+
+        if (in_array($cleanedValue, ['', '.', null], true)) {
+            return false;
+        }
+
+        if(($isInt || $isFloat) && !is_numeric($value)){
+            return false;
+        }
+
+        if($isAmount && !is_numeric($cleanedValue)){
+            return false;
+        }
+
+        return $cleanedValue;
     }
 
     /**

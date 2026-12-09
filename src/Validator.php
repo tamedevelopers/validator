@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Tamedevelopers\Validator;
 
 use Closure;
-use Tamedevelopers\File\File;
 use Tamedevelopers\Support\Collections\Collection;
 use Tamedevelopers\Validator\Interface\ValidatorInterface;
 use Tamedevelopers\Validator\Methods\Datatype;
@@ -82,32 +81,34 @@ class Validator implements ValidatorInterface
      * Create validation rules
      * 
      * @param  array{
-     *  i: "['i|name'] => 'Int value is required'", 
-     *  int: "['int|name'] => 'Int value is required'", 
-     *  integer: "['integer|name'] => 'Int value is required'", 
-     *  u: "['u|name'] => 'URL link is required'", 
-     *  url: "['url|name'] => 'URL link is required'", 
-     *  link: "['link|name'] => 'URL link is required'", 
-     *  anchor: "['anchor|name'] => 'URL link is required'",
-     *  e: "['e|name'] => 'Email address is required'", 
-     *  email: "['email|name'] => 'Email address is required'", 
-     *  a: "['a|name'] => 'Array value is required'", 
-     *  array: "['array|name'] => 'Array value is required'", 
-     *  b: "['b|name'] => 'Boolean value is required'", 
-     *  bool: "['bool|name'] => 'Boolean value is required'", 
-     *  boolean: "['boolean|name'] => 'Boolean value is required'", 
-     *  en: "['en|name'] => 'Enum value is required'", 
-     *  enum: "['enum|name'] => 'Enum value is required'", 
-     *  s: "['s|name'] => 'String value is required'",
-     *  string: "['string|name'] => 'String value is required'",
+     *  i|int|integer: "['i|name'] => 'Int value is required'", 
+     * 
+     *  f|fl|float: "['f|name'] => 'Float value is required'", 
+     * 
+     *  am|amt|amount: "['am|name'] => 'Float-Amount value is required'", 
+     * 
+     *  u|url|link|anchor: "['u|name'] => 'URL link is required'", 
+     * 
+     *  e|email: "['e|name'] => 'Email address is required'", 
+     * 
+     *  a|array: "['a|name'] => 'Array value is required'", 
+     * 
+     *  b|bool|boolean: "['b|name'] => 'Boolean value is required'", 
+     * 
+     *  en|enum: "['en|name'] => 'Enum value is required'", 
+     * 
+     *  s|string: "['s|name'] => 'String value is required'",
+     * 
      *  html: "['html|name'] => 'HTML string value is required'", 
+     * 
      *  raw: "['raw|name'] => 'Raw HTML string is required'", 
+     * 
      *  dev: "['dev|name'] => 'Developer IDE-Raw string is required'", 
-     *  sl: "['sl|name'] => 'String length is required'", 
-     *  strlen: "['strlen|name'] => 'String length is required'", 
-     *  str_len: "['str_len|name'] => 'String length is required'",
-     *  file: "size:500kb|limit:3|label:Attachment|required:true|width:200, false"|File,
-     * }|array<string, string> $rules Data Types
+     * 
+     *  sl|strlen|str_len: "['sl|name'] => 'String length is required'", 
+     * 
+     *  file: "['file|avatar'] => "size:500kb|limit:3|label:Attachment|required:true|width:200, false"|File,
+     * } |array<string, string> $rules Data Types
      * 
      * - Separator 
      *      (pipe) | or (colon) :

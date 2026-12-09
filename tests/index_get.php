@@ -38,6 +38,7 @@
         dump(
             // $param->message,
             $param->toArray(),
+            $param->toJson(),
             // $param->email,
             // $param['name'],
             // $attribute->occupation,

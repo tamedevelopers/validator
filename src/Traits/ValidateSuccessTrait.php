@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace Tamedevelopers\Validator\Traits;
 
-use Tamedevelopers\Validator\Methods\CsrfToken;
+use Tamedevelopers\Validator\Methods\Operator;
 use Tamedevelopers\Validator\Methods\Datatype;
-use Tamedevelopers\Validator\Methods\ExceptionMessage;
-use Tamedevelopers\Validator\Methods\GetRequestType;
+use Tamedevelopers\Validator\Methods\CsrfToken;
 use Tamedevelopers\Validator\Methods\RuleIndicator;
+use Tamedevelopers\Validator\Methods\GetRequestType;
 use Tamedevelopers\Validator\Methods\ValidatorMethod;
+use Tamedevelopers\Validator\Methods\ExceptionMessage;
 
 trait ValidateSuccessTrait {
 
@@ -103,9 +104,20 @@ trait ValidateSuccessTrait {
                 $notFoundMsg = ExceptionMessage::notFound($ruleValidator);
                 $comparisonMsg = ExceptionMessage::comparison($ruleValidator);
 
-                $this->param[$inputName] = Datatype::getFormInput(
-                    $inputName, $dataType
-                );
+                // input data
+                $inputData = Datatype::getFormInput($inputName, $dataType);
+
+                if($this->isDataTypeStringLength($dataType)){
+                    $firstDataType = $this->getFirstInputOccurence($data, $inputName);
+
+                    if($firstDataType){
+                        $this->param[$inputName] = Datatype::getFormInput($inputName, $firstDataType);
+                    } else{
+                        $this->param[$inputName] = $inputData;
+                    }
+                } else{
+                    $this->param[$inputName] = $inputData;
+                }
 
                 // get between file-error message and Normal form message
                 $message = Datatype::normalizeMessage($message, $dataType, $inputName);
@@ -204,9 +216,44 @@ trait ValidateSuccessTrait {
         
         return $this;
     }
+
+    /**
+     * Get First Input Occurence
+     *
+     * @param mixed $data
+     * @param mixed $inputName
+     * @return mixed
+     */
+    private function getFirstInputOccurence($data, $inputName)
+    {
+        foreach($data as $key => $message){
+            // data types
+            $ruleValidator = RuleIndicator::validate($key);
+
+            $dataType = $ruleValidator['data_type'];
+            $validateInputName = $ruleValidator['input_name'];
+
+            if($validateInputName === $inputName){
+                return $dataType;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Get First Input Occurence
+     *
+     * @param string|null $dataType
+     * @return bool
+     */
+    private function isDataTypeStringLength($dataType = null)
+    {
+        return in_array((string) $dataType, Operator::RULE_STRLEN, true);
+    }
     
     /**
-     * errOperator
+     * is Operator Error
      *
      * @return bool
      */

@@ -68,7 +68,7 @@ class Operator
      *
      * @var array<int, string>
      */
-    private const RULE_STRLEN = ['str_len', 'strlen', 'sl'];
+    public const RULE_STRLEN = ['str_len', 'strlen', 'sl'];
 
     /**
      * Checking for flag type error.
@@ -96,7 +96,7 @@ class Operator
 
         $dataString = $param[$input_name];
         $isStrLen   = in_array($data_type, self::RULE_STRLEN, true);
-        $comparable = $isStrLen ? strlen((string) $dataString) : $dataString;
+        $comparable = $isStrLen ? mb_strlen((string) $dataString) : $dataString;
 
         switch ($operator) {
             // -- Equality ------------------------------------------------

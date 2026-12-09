@@ -109,6 +109,8 @@ include_once __DIR__ . "/include/form.php";
 
                 div.innerHTML = data.message;
                 div.className = "errorMsg " + data.class; 
+
+                console.log(data);
                 
                 // handle success/error response from server
                 if(data.status === "success"){
